@@ -1086,6 +1086,7 @@ done
 #   rue    (cinnamon)
 #   sat@deva[nagari]  (inkscape)
 #   sco    (gnomad2, mate, picard, stellarium, cinnamon)
+#   sn     (lightdm-settings)
 #   son    (gtkspell3, iso-codes)
 #   swg    (sim)
 #   tet    (vlc)
