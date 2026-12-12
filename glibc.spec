@@ -57,7 +57,7 @@ Summary(tr.UTF-8):	GNU libc
 Summary(uk.UTF-8):	GNU libc версії
 Name:		glibc
 Version:	%{core_version}
-Release:	6
+Release:	7
 Epoch:		6
 License:	LGPL v2.1+
 Group:		Libraries
@@ -74,7 +74,7 @@ Source7:	%{name}-LD-path.c
 Source9:	nscd.tmpfiles
 # use branch.sh to update glibc-git.patch
 Patch0:		%{name}-git.patch
-# Patch0-md5:	e931005f3a8758933f3ec440c1cb502f
+# Patch0-md5:	014d7c2367176379fd210c8dd646019a
 # against GNU TP (libc domain)
 #Patch1: %{name}-pl.po-update.patch
 Patch2:		%{name}-pld.patch
@@ -99,8 +99,8 @@ Patch23:	%{name}-pt_pax.patch
 Patch30:	%{name}-rh1124987.patch
 Patch31:	arm-widevine-compat.patch
 # from master, not yet on release/2.44/master; drop once branch.sh brings them in
-Patch32:	%{name}-CVE-2026-115819.patch
-Patch33:	%{name}-CVE-2026-100290.patch
+Patch32:	%{name}-CVE-2026-136270.patch
+Patch33:	%{name}-CVE-2026-146838.patch
 URL:		https://www.gnu.org/software/libc/
 %{?with_selinux:BuildRequires:	audit-libs-devel}
 BuildRequires:	autoconf >= 2.71
