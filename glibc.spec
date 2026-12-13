@@ -57,7 +57,7 @@ Summary(tr.UTF-8):	GNU libc
 Summary(uk.UTF-8):	GNU libc версії
 Name:		glibc
 Version:	%{core_version}
-Release:	7
+Release:	8
 Epoch:		6
 License:	LGPL v2.1+
 Group:		Libraries
@@ -101,6 +101,10 @@ Patch31:	arm-widevine-compat.patch
 # from master, not yet on release/2.44/master; drop once branch.sh brings them in
 Patch32:	%{name}-CVE-2026-136270.patch
 Patch33:	%{name}-CVE-2026-146838.patch
+# posted to libc-alpha, not yet on master; drop once branch.sh brings them in
+Patch34:	%{name}-CVE-2026-148716.patch
+Patch35:	%{name}-CVE-2026-145112.patch
+Patch36:	%{name}-resolv-noaaaa-context-leak.patch
 URL:		https://www.gnu.org/software/libc/
 %{?with_selinux:BuildRequires:	audit-libs-devel}
 BuildRequires:	autoconf >= 2.71
@@ -854,6 +858,9 @@ exit 1
 %endif
 %patch -P32 -p1
 %patch -P33 -p1
+%patch -P34 -p1
+%patch -P35 -p1
+%patch -P36 -p1
 
 # cleanup backups after patching
 find '(' -name '*~' -o -name '*.orig' ')' -print0 | xargs -0 -r -l512 rm -f
