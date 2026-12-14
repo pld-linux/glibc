@@ -74,7 +74,7 @@ Source7:	%{name}-LD-path.c
 Source9:	nscd.tmpfiles
 # use branch.sh to update glibc-git.patch
 Patch0:		%{name}-git.patch
-# Patch0-md5:	014d7c2367176379fd210c8dd646019a
+# Patch0-md5:	c807be01392006a0a32d68293c7c4ff9
 # against GNU TP (libc domain)
 #Patch1: %{name}-pl.po-update.patch
 Patch2:		%{name}-pld.patch
@@ -98,9 +98,6 @@ Patch23:	%{name}-pt_pax.patch
 
 Patch30:	%{name}-rh1124987.patch
 Patch31:	arm-widevine-compat.patch
-# from master, not yet on release/2.44/master; drop once branch.sh brings them in
-Patch32:	%{name}-CVE-2026-136270.patch
-Patch33:	%{name}-CVE-2026-146838.patch
 # posted to libc-alpha, not yet on master; drop once branch.sh brings them in
 Patch34:	%{name}-CVE-2026-148716.patch
 Patch35:	%{name}-CVE-2026-145112.patch
@@ -856,8 +853,6 @@ exit 1
 %ifarch %{arm} aarch64
 %patch -P31 -p1
 %endif
-%patch -P32 -p1
-%patch -P33 -p1
 %patch -P34 -p1
 %patch -P35 -p1
 %patch -P36 -p1
