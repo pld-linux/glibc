@@ -57,7 +57,7 @@ Summary(tr.UTF-8):	GNU libc
 Summary(uk.UTF-8):	GNU libc версії
 Name:		glibc
 Version:	%{core_version}
-Release:	8
+Release:	9
 Epoch:		6
 License:	LGPL v2.1+
 Group:		Libraries
@@ -74,7 +74,7 @@ Source7:	%{name}-LD-path.c
 Source9:	nscd.tmpfiles
 # use branch.sh to update glibc-git.patch
 Patch0:		%{name}-git.patch
-# Patch0-md5:	c807be01392006a0a32d68293c7c4ff9
+# Patch0-md5:	ff5816e7a263903d9032398ca9c24a6a
 # against GNU TP (libc domain)
 #Patch1: %{name}-pl.po-update.patch
 Patch2:		%{name}-pld.patch
@@ -98,10 +98,6 @@ Patch23:	%{name}-pt_pax.patch
 
 Patch30:	%{name}-rh1124987.patch
 Patch31:	arm-widevine-compat.patch
-# posted to libc-alpha, not yet on master; drop once branch.sh brings them in
-Patch34:	%{name}-CVE-2026-148716.patch
-Patch35:	%{name}-CVE-2026-145112.patch
-Patch36:	%{name}-resolv-noaaaa-context-leak.patch
 URL:		https://www.gnu.org/software/libc/
 %{?with_selinux:BuildRequires:	audit-libs-devel}
 BuildRequires:	autoconf >= 2.71
@@ -853,9 +849,6 @@ exit 1
 %ifarch %{arm} aarch64
 %patch -P31 -p1
 %endif
-%patch -P34 -p1
-%patch -P35 -p1
-%patch -P36 -p1
 
 # cleanup backups after patching
 find '(' -name '*~' -o -name '*.orig' ')' -print0 | xargs -0 -r -l512 rm -f
