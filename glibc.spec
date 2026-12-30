@@ -57,7 +57,7 @@ Summary(tr.UTF-8):	GNU libc
 Summary(uk.UTF-8):	GNU libc версії
 Name:		glibc
 Version:	%{core_version}
-Release:	10
+Release:	11
 Epoch:		6
 License:	LGPL v2.1+
 Group:		Libraries
@@ -74,7 +74,7 @@ Source7:	%{name}-LD-path.c
 Source9:	nscd.tmpfiles
 # use branch.sh to update glibc-git.patch
 Patch0:		%{name}-git.patch
-# Patch0-md5:	ff5816e7a263903d9032398ca9c24a6a
+# Patch0-md5:	5efbbcb4e7f1eeb2ac7e8a983a83e6c9
 # against GNU TP (libc domain)
 #Patch1: %{name}-pl.po-update.patch
 Patch2:		%{name}-pld.patch
@@ -1200,7 +1200,7 @@ done
 for i in af ar be bg ca cs da de el en eo es et eu fa fi fr ga gl hr hu ia id it ja ka kk ko lg lt lv \
 	ms nb nl pl pt pt_BR ro ru rw sk sl sr sv ta tr uk vi zh_CN zh_TW; do
 	if [ ! -d $RPM_BUILD_ROOT%{_localedir}/$i ]; then
-		echo "%lang($lang) %{_localedir}/$i" >> glibc.lang
+		echo "%lang($i) %{_localedir}/$i" >> glibc.lang
 	fi
 	install -d $RPM_BUILD_ROOT%{_localedir}/$i/LC_TIME
 done
